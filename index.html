@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UOG Community School | Maraki, Gondar</title>
+<meta name="description" content="UOG Community School in Maraki, next to Kino Hotel, with KG, middle school and high school. High quality classrooms, dedicated teachers, standard laboratories, an IT lab, a stacked library, a cafeteria, a student and teacher lounge, a football field and a volleyball court.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --forest: #1c4a37;
+    --forest-deep: #12301f;
+    --field: #3f8a4f;
+    --ochre: #e3a52b;
+    --chalk: #f6f8f4;
+    --paper: #ffffff;
+    --ink: #18261e;
+    --muted: #55655b;
+    --line: #d5ded6;
+    --court: #c9623a;
+    --radius: 14px;
+    --display: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+    --body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: var(--body);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    color: var(--ink);
+    background: var(--chalk);
+  }
+  img, svg { max-width: 100%; display: block; }
+  a { color: inherit; }
+  h1, h2, h3 { font-family: var(--display); line-height: 1.08; margin: 0; letter-spacing: -0.01em; }
+  p { margin: 0; max-width: 62ch; }
+  :focus-visible { outline: 3px solid var(--ochre); outline-offset: 3px; border-radius: 6px; }
+
+  .wrap { width: min(1120px, 100% - 2.5rem); margin-inline: auto; }
+
+  /* Header */
+  .site-header {
+    position: sticky; top: 0; z-index: 20;
+    background: var(--forest-deep);
+    color: #fff;
+  }
+  .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: .85rem; }
+  .brand { font-family: var(--display); font-weight: 800; font-size: 1.15rem; text-decoration: none; letter-spacing: .01em; }
+  .brand span { color: var(--ochre); }
+  .nav { display: flex; gap: 1.4rem; flex-wrap: wrap; }
+  .nav a { text-decoration: none; font-weight: 500; font-size: .98rem; padding: .25rem 0; border-bottom: 2px solid transparent; }
+  .nav a:hover { border-bottom-color: var(--ochre); }
+
+  /* Hero */
+  .hero { background: var(--forest); color: #fff; padding-block: clamp(2.5rem, 6vw, 5rem); }
+  .hero .wrap { display: grid; grid-template-columns: 1fr; gap: 2.5rem; align-items: center; }
+  @media (min-width: 900px) { .hero .wrap { grid-template-columns: 1fr 1.15fr; gap: 3.5rem; } }
+  .hero h1 { font-size: clamp(2.6rem, 6.5vw, 4.9rem); font-weight: 800; }
+  .hero h1 em { font-style: normal; color: var(--ochre); display: block; }
+  .hero p.lead { margin-top: 1.25rem; font-size: 1.2rem; color: #e1ece4; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.8rem; }
+  .btn {
+    display: inline-block; padding: .8rem 1.35rem; border-radius: 999px;
+    font-weight: 600; text-decoration: none; border: 2px solid transparent;
+    transition: background-color .15s, color .15s, border-color .15s;
+  }
+  .btn-solid { background: var(--ochre); color: var(--forest-deep); }
+  .btn-solid:hover { background: #f1b947; }
+  .btn-line { border-color: rgba(255,255,255,.55); color: #fff; }
+  .btn-line:hover { background: #fff; color: var(--forest-deep); }
+
+  /* Campus plan */
+  .plan-panel { background: var(--forest-deep); border-radius: 20px; padding: 1rem; border: 1px solid rgba(255,255,255,.14); }
+  .plan-svg { width: 100%; height: auto; }
+  .zone { cursor: pointer; }
+  .zone:hover .shape, .zone.active .shape { stroke: var(--ochre); stroke-width: 3; }
+  .zone .shape { transition: fill .18s, stroke .18s; }
+  .zone.active .shape { fill-opacity: 1; }
+  .zone text { font-family: var(--body); font-weight: 600; font-size: 13px; fill: #fff; pointer-events: none; }
+  .zone text.dark { fill: var(--forest-deep); }
+  .zone:focus-visible { outline: none; }
+  .zone:focus-visible .shape { stroke: var(--ochre); stroke-width: 4; }
+
+  .plan-controls { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .9rem; }
+  .chip {
+    font: inherit; font-size: .92rem; font-weight: 500;
+    padding: .42rem .85rem; border-radius: 999px;
+    border: 1.5px solid rgba(255,255,255,.35); background: transparent; color: #fff; cursor: pointer;
+    transition: background-color .15s, color .15s;
+  }
+  .chip:hover { background: rgba(255,255,255,.14); }
+  .chip[aria-pressed="true"] { background: var(--ochre); border-color: var(--ochre); color: var(--forest-deep); }
+  .plan-note { margin-top: .9rem; padding: .9rem 1rem; background: rgba(255,255,255,.08); border-radius: 10px; min-height: 5.2rem; font-size: 1rem; }
+  .plan-note strong { display: block; font-family: var(--display); font-size: 1.15rem; color: var(--ochre); margin-bottom: .15rem; }
+
+  /* Sections */
+  section { padding-block: clamp(3rem, 7vw, 5.5rem); }
+  .section-head { margin-bottom: 2.2rem; }
+  .section-head h2 { font-size: clamp(1.9rem, 4vw, 2.9rem); }
+  .section-head p { margin-top: .8rem; color: var(--muted); }
+
+  /* About */
+  .about .wrap { display: grid; gap: 2rem; }
+  @media (min-width: 900px) { .about .wrap { grid-template-columns: 1fr 1fr; gap: 4rem; } }
+  .about h2 { font-size: clamp(1.9rem, 4vw, 2.9rem); }
+  .about .text { display: grid; gap: 1rem; color: #2c3d33; }
+
+  .row, .tile { scroll-margin-top: 5.5rem; }
+  .flash { animation: flash 2.2s ease-out; outline: 3px solid transparent; outline-offset: 6px; }
+  .row.flash { border-radius: 10px; }
+  @keyframes flash { 0%, 55% { outline-color: var(--ochre); } 100% { outline-color: transparent; } }
+
+  /* Levels */
+  .levels .level-grid { display: grid; gap: 1.6rem; }
+  @media (min-width: 800px) { .levels .level-grid { grid-template-columns: repeat(3, 1fr); gap: 2rem; } }
+  .level { border-top: 4px solid var(--ochre); padding-top: 1rem; }
+  .level h3 { font-size: 1.7rem; margin-bottom: .4rem; }
+  .level p { color: var(--muted); }
+
+  /* Inside buildings: rows */
+  .indoors { background: var(--paper); border-block: 1px solid var(--line); }
+  .row {
+    display: grid; gap: .6rem 2rem; padding-block: 1.8rem;
+    border-top: 1px solid var(--line);
+  }
+  .row:first-of-type { border-top: 0; padding-top: 0; }
+  .row h3 { font-size: 1.6rem; }
+  .row p { color: var(--muted); }
+  @media (min-width: 800px) { .row { grid-template-columns: 15rem 1fr; align-items: baseline; } }
+
+  /* Outdoors */
+  .outdoors .grid { display: grid; gap: 1.2rem; }
+  @media (min-width: 860px) { .outdoors .grid { grid-template-columns: 1.4fr 1fr; grid-template-rows: auto auto; } }
+  .tile { border-radius: var(--radius); padding: 1.7rem; display: grid; gap: .6rem; align-content: start; }
+  .tile h3 { font-size: 1.55rem; }
+  .tile.football { background: var(--field); color: #fff; grid-row: span 2; min-height: 18rem; align-content: end; }
+  .tile.volley { background: var(--court); color: #fff; }
+  .tile.bath { background: var(--paper); border: 1px solid var(--line); }
+  .tile.bath p { color: var(--muted); }
+  .tile.football p, .tile.volley p { color: rgba(255,255,255,.92); }
+
+  /* Visit */
+  .visit { background: var(--forest-deep); color: #fff; }
+  .visit .wrap { display: grid; gap: 2.5rem; }
+  @media (min-width: 900px) { .visit .wrap { grid-template-columns: 1.1fr 1fr; gap: 4rem; } }
+  .visit h2 { font-size: clamp(2rem, 4.5vw, 3.2rem); }
+  .visit .intro { margin-top: 1rem; color: #cfe0d4; }
+  .details { display: grid; gap: 1.2rem; align-content: start; margin: 0; }
+  .details div { border-top: 1px solid rgba(255,255,255,.2); padding-top: 1rem; }
+  .details dt { font-size: .95rem; color: #b9cfc0; margin-bottom: .2rem; }
+  .details dd { margin: 0; font-family: var(--display); font-size: 1.5rem; font-weight: 700; }
+  .details dd a { text-decoration: none; border-bottom: 2px solid var(--ochre); }
+  .details dd small { display: block; font-family: var(--body); font-size: 1rem; font-weight: 400; color: #cfe0d4; margin-top: .15rem; }
+  .visit .btn { margin-top: 1.6rem; }
+
+  footer { background: #0c2116; color: #aebfb4; padding-block: 1.6rem; font-size: .95rem; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1.5rem; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top">UOG <span>Community</span> School</a>
+    <nav class="nav" aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#levels">Levels</a>
+      <a href="#inside">Inside</a>
+      <a href="#outside">Outside</a>
+      <a href="#visit">Visit us</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1>UOG Community School <em>Learn well. Play hard.</em></h1>
+        <p class="lead">Good classrooms, dedicated teachers, standard laboratories, a computer lab, a full library, a cafeteria and a big compound to play in. All in Maraki, next to Kino Hotel.</p>
+        <div class="hero-actions">
+          <a class="btn btn-solid" href="#visit">Visit the school</a>
+          <a class="btn btn-line" href="tel:+251911826457">Call the school</a>
+        </div>
+        
+      </div>
+
+      <div class="plan-panel">
+        <svg class="plan-svg" viewBox="0 0 600 440" role="group" aria-label="Plan of the school compound. Select a place to read about it.">
+          <!-- compound -->
+          <rect x="8" y="8" width="584" height="424" rx="14" fill="#1b3d2b" stroke="#7aa68a" stroke-width="2" stroke-dasharray="7 6"/>
+
+          <!-- Classrooms -->
+          <g class="zone" id="z-classrooms" data-zone="classrooms" tabindex="0" role="button" aria-label="Classrooms">
+            <rect class="shape" x="28" y="28" width="172" height="96" rx="8" fill="#2f7a59" fill-opacity=".85" stroke="#9fd0b3" stroke-width="1.5"/>
+            <line x1="71" y1="28" x2="71" y2="124" stroke="#9fd0b3" stroke-opacity=".5"/>
+            <line x1="114" y1="28" x2="114" y2="124" stroke="#9fd0b3" stroke-opacity=".5"/>
+            <line x1="157" y1="28" x2="157" y2="124" stroke="#9fd0b3" stroke-opacity=".5"/>
+            <text x="114" y="82" text-anchor="middle">Classrooms</text>
+          </g>
+
+          <!-- Laboratories -->
+          <g class="zone" id="z-laboratories" data-zone="laboratories" tabindex="0" role="button" aria-label="Laboratories">
+            <rect class="shape" x="212" y="28" width="112" height="96" rx="8" fill="#1f8a8a" fill-opacity=".9" stroke="#9fdcdc" stroke-width="1.5"/>
+            <path d="M262 44h12v14l12 24q2 6 -4 6h-28q-6 0 -4 -6l12 -24z" fill="#c4f0ee" fill-opacity=".7"/>
+            <text x="268" y="108" text-anchor="middle">Laboratories</text>
+          </g>
+
+          <!-- IT lab -->
+          <g class="zone" id="z-itlab" data-zone="itlab" tabindex="0" role="button" aria-label="IT lab">
+            <rect class="shape" x="336" y="28" width="104" height="96" rx="8" fill="#2c6e9c" fill-opacity=".9" stroke="#9cc7e4" stroke-width="1.5"/>
+            <rect x="350" y="46" width="22" height="14" rx="2" fill="#bfe0f5" fill-opacity=".7"/>
+            <rect x="376" y="46" width="22" height="14" rx="2" fill="#bfe0f5" fill-opacity=".7"/>
+            <rect x="402" y="46" width="22" height="14" rx="2" fill="#bfe0f5" fill-opacity=".7"/>
+            <rect x="350" y="66" width="22" height="14" rx="2" fill="#bfe0f5" fill-opacity=".7"/>
+            <rect x="376" y="66" width="22" height="14" rx="2" fill="#bfe0f5" fill-opacity=".7"/>
+            <rect x="402" y="66" width="22" height="14" rx="2" fill="#bfe0f5" fill-opacity=".7"/>
+            <text x="388" y="108" text-anchor="middle">IT lab</text>
+          </g>
+
+          <!-- Library -->
+          <g class="zone" id="z-library" data-zone="library" tabindex="0" role="button" aria-label="Library">
+            <rect class="shape" x="452" y="28" width="120" height="96" rx="8" fill="#7a4e8f" fill-opacity=".9" stroke="#cfaee0" stroke-width="1.5"/>
+            <rect x="466" y="44" width="8" height="30" fill="#e6d0f0" fill-opacity=".7"/>
+            <rect x="478" y="44" width="8" height="30" fill="#e6d0f0" fill-opacity=".55"/>
+            <rect x="490" y="44" width="8" height="30" fill="#e6d0f0" fill-opacity=".7"/>
+            <rect x="502" y="44" width="8" height="30" fill="#e6d0f0" fill-opacity=".55"/>
+            <rect x="514" y="44" width="8" height="30" fill="#e6d0f0" fill-opacity=".7"/>
+            <rect x="526" y="44" width="8" height="30" fill="#e6d0f0" fill-opacity=".55"/>
+            <rect x="538" y="44" width="8" height="30" fill="#e6d0f0" fill-opacity=".7"/>
+            <text x="511" y="108" text-anchor="middle">Library</text>
+          </g>
+
+          <!-- Football field -->
+          <g class="zone" id="z-football" data-zone="football" tabindex="0" role="button" aria-label="Football field">
+            <rect class="shape" x="28" y="148" width="360" height="252" rx="8" fill="#3f8a4f" fill-opacity=".92" stroke="#a9dcb3" stroke-width="1.5"/>
+            <rect x="44" y="164" width="328" height="220" fill="none" stroke="#e8f6ea" stroke-opacity=".8" stroke-width="2"/>
+            <line x1="208" y1="164" x2="208" y2="384" stroke="#e8f6ea" stroke-opacity=".8" stroke-width="2"/>
+            <circle cx="208" cy="274" r="32" fill="none" stroke="#e8f6ea" stroke-opacity=".8" stroke-width="2"/>
+            <rect x="44" y="231" width="42" height="86" fill="none" stroke="#e8f6ea" stroke-opacity=".8" stroke-width="2"/>
+            <rect x="330" y="231" width="42" height="86" fill="none" stroke="#e8f6ea" stroke-opacity=".8" stroke-width="2"/>
+            <text x="208" y="332" text-anchor="middle" style="font-size:15px">Football field</text>
+          </g>
+
+          <!-- Volleyball court -->
+          <g class="zone" id="z-volleyball" data-zone="volleyball" tabindex="0" role="button" aria-label="Volleyball court">
+            <rect class="shape" x="410" y="148" width="162" height="164" rx="8" fill="#c9623a" fill-opacity=".92" stroke="#f0b69e" stroke-width="1.5"/>
+            <rect x="426" y="168" width="130" height="100" fill="none" stroke="#fff3ec" stroke-opacity=".85" stroke-width="2"/>
+            <line x1="426" y1="218" x2="556" y2="218" stroke="#fff3ec" stroke-width="3"/>
+            <text x="491" y="294" text-anchor="middle">Volleyball court</text>
+          </g>
+
+          <!-- Lounge -->
+          <g class="zone" id="z-lounge" data-zone="lounge" tabindex="0" role="button" aria-label="Student and teacher lounge">
+            <rect class="shape" x="410" y="322" width="162" height="38" rx="8" fill="#4d5fa8" fill-opacity=".92" stroke="#aab6e6" stroke-width="1.5"/>
+            <text x="491" y="346" text-anchor="middle">Student/teacher lounge</text>
+          </g>
+
+          <!-- Bathrooms -->
+          <g class="zone" id="z-bathrooms" data-zone="bathrooms" tabindex="0" role="button" aria-label="Bathrooms">
+            <rect class="shape" x="410" y="370" width="78" height="48" rx="8" fill="#e3a52b" fill-opacity=".92" stroke="#f6d894" stroke-width="1.5"/>
+            <text class="dark" x="449" y="399" text-anchor="middle">Bathrooms</text>
+          </g>
+
+          <!-- Cafeteria -->
+          <g class="zone" id="z-cafeteria" data-zone="cafeteria" tabindex="0" role="button" aria-label="Cafeteria">
+            <rect class="shape" x="496" y="370" width="76" height="48" rx="8" fill="#a63d57" fill-opacity=".92" stroke="#e8a9b9" stroke-width="1.5"/>
+            <text x="534" y="399" text-anchor="middle">Cafeteria</text>
+          </g>
+
+          
+        </svg>
+
+        <div class="plan-controls" role="group" aria-label="Choose a place on campus">
+          <button class="chip" type="button" data-zone="classrooms" aria-pressed="false">Classrooms</button>
+          <button class="chip" type="button" data-zone="laboratories" aria-pressed="false">Laboratories</button>
+          <button class="chip" type="button" data-zone="itlab" aria-pressed="false">IT lab</button>
+          <button class="chip" type="button" data-zone="library" aria-pressed="false">Library</button>
+          <button class="chip" type="button" data-zone="football" aria-pressed="false">Football field</button>
+          <button class="chip" type="button" data-zone="volleyball" aria-pressed="false">Volleyball court</button>
+          <button class="chip" type="button" data-zone="bathrooms" aria-pressed="false">Bathrooms</button>
+          <button class="chip" type="button" data-zone="cafeteria" aria-pressed="false">Cafeteria</button>
+          <button class="chip" type="button" data-zone="lounge" aria-pressed="false">Lounge</button>
+        </div>
+        <div class="plan-note" id="plan-note" aria-live="polite">
+          <strong>Take a look around</strong>
+          Select a place on the plan to jump to its details. The drawing is a simple sketch, not to scale.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="about" id="about">
+    <div class="wrap">
+      <h2>A school built around the community it serves</h2>
+      <div class="text">
+        <p>UOG Community School is a school with KG, middle school and high school, in Maraki, right next to Kino Hotel. Our students learn in high quality classrooms, taught by teachers who care about every child in the room.</p>
+        <p>Beyond the classroom, the school has standard laboratories, an IT lab, a well stocked library, an eating cafeteria with packed foods, a student and teacher lounge and a very large compound. Students can read, practise on computers and play sport all in one place.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="levels" id="levels">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Three levels, one school</h2>
+        <p>UOG Community School is a secondary school with a KG, a middle school and a high school, so students can learn here from their first years onward.</p>
+      </div>
+      <div class="level-grid">
+        <div class="level">
+          <h3>KG</h3>
+          <p>The first step at school, where young children learn and play in a caring setting.</p>
+        </div>
+        <div class="level">
+          <h3>Middle school</h3>
+          <p>Students build on what they learned in KG and get ready for high school.</p>
+        </div>
+        <div class="level">
+          <h3>High school</h3>
+          <p>Older students prepare for their exams and for the next step after school.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="indoors" id="inside">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Inside the buildings</h2>
+      </div>
+
+      <div class="row" id="info-classrooms">
+        <h3>Classrooms</h3>
+        <p>High quality classrooms that are bright, comfortable and set up for focused learning.</p>
+      </div>
+      <div class="row">
+        <h3>Our teachers</h3>
+        <p>The best teachers are at the heart of the school. They explain clearly, support each student and push everyone to do their best work.</p>
+      </div>
+      <div class="row" id="info-laboratories">
+        <h3>Standard laboratories</h3>
+        <p>Standard laboratories where students take part in practical lessons.</p>
+      </div>
+      <div class="row" id="info-itlab">
+        <h3>IT lab</h3>
+        <p>A lab with many desktop computers, so students get real time on a machine and learn practical computer skills.</p>
+      </div>
+      <div class="row" id="info-library">
+        <h3>Library</h3>
+        <p>A stacked library with shelves full of books to borrow, read and study from.</p>
+      </div>
+      <div class="row" id="info-cafeteria">
+        <h3>Cafeteria</h3>
+        <p>An eating cafeteria with packed foods, so students can have a meal or a snack at school.</p>
+      </div>
+      <div class="row" id="info-lounge">
+        <h3>Student and teacher lounge</h3>
+        <p>A lounge for students and teachers to sit, relax and talk between lessons.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="outdoors" id="outside">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>A large compound to play and rest in</h2>
+        <p>The school grounds are very large, with space for team sports and a standard bathroom facility for students.</p>
+      </div>
+      <div class="grid">
+        <div class="tile football" id="info-football">
+          <h3>Football field</h3>
+          <p>A full field where students play matches, train and enjoy break time.</p>
+        </div>
+        <div class="tile volley" id="info-volleyball">
+          <h3>Volleyball court</h3>
+          <p>A dedicated court for volleyball games and practice.</p>
+        </div>
+        <div class="tile bath" id="info-bathrooms">
+          <h3>Standard bathrooms</h3>
+          <p>Proper bathroom facilities for students and staff.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="visit" id="visit">
+    <div class="wrap">
+      <div>
+        <h2>Come and see the school</h2>
+        <p class="intro">Walk through the classrooms, the IT lab and the library, and see the compound for yourself. Call us to plan your visit.</p>
+        <a class="btn btn-solid" href="https://www.google.com/maps/search/?api=1&amp;query=HCQP%2BHCF+Samuna+ber+Gondar" target="_blank" rel="noopener">Open in Google Maps</a>
+        
+      </div>
+      <dl class="details">
+        <div>
+          <dt>Address</dt>
+          <dd>Maraki<small>Next to Kino Hotel</small></dd>
+        </div>
+        <div>
+          <dt>Google Maps location</dt>
+          <dd>HCQP+HCF<small>Samuna ber, Gondar</small></dd>
+        </div>
+        <div>
+          <dt>Phone</dt>
+          <dd><a href="tel:+251911826457">+251 91 182 6457</a></dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; <span id="year">2026</span> UOG Community School</span>
+    <span>Maraki, next to Kino Hotel</span>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var info = {
+      classrooms: ["Classrooms", "High quality classrooms where students learn with the best teachers."],
+      laboratories: ["Laboratories", "Standard laboratories for practical lessons."],
+      itlab: ["IT lab", "A lab with many desktop computers for hands-on computer lessons."],
+      library: ["Library", "A stacked library with plenty of books for reading and study."],
+      football: ["Football field", "A full football field inside our very large compound."],
+      volleyball: ["Volleyball court", "A volleyball court for games and practice."],
+      bathrooms: ["Bathrooms", "Standard bathroom facilities for students and staff."],
+      cafeteria: ["Cafeteria", "An eating cafeteria that sells packed foods."],
+      lounge: ["Student and teacher lounge", "A lounge where students and teachers can sit, relax and talk."]
+    };
+
+    var targets = {
+      classrooms: "info-classrooms",
+      laboratories: "info-laboratories",
+      itlab: "info-itlab",
+      library: "info-library",
+      football: "info-football",
+      volleyball: "info-volleyball",
+      bathrooms: "info-bathrooms",
+      cafeteria: "info-cafeteria",
+      lounge: "info-lounge"
+    };
+
+    var zones = document.querySelectorAll(".zone");
+    var chips = document.querySelectorAll(".chip");
+    var note = document.getElementById("plan-note");
+
+    function select(id) {
+      zones.forEach(function (z) { z.classList.toggle("active", z.dataset.zone === id); });
+      chips.forEach(function (c) { c.setAttribute("aria-pressed", String(c.dataset.zone === id)); });
+      note.innerHTML = "<strong></strong>";
+      note.firstChild.textContent = info[id][0];
+      note.appendChild(document.createTextNode(info[id][1]));
+
+      var el = document.getElementById(targets[id]);
+      if (el) {
+        var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        el.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
+        el.classList.remove("flash");
+        void el.offsetWidth;
+        el.classList.add("flash");
+      }
+    }
+
+    zones.forEach(function (z) {
+      z.addEventListener("click", function () { select(z.dataset.zone); });
+      z.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(z.dataset.zone); }
+      });
+    });
+    chips.forEach(function (c) {
+      c.addEventListener("click", function () { select(c.dataset.zone); });
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  })();
+</script>
+</body>
+</html>
